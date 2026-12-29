@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TimesTableBoss: UK Maths — Frequently Asked Questions | SwiftTech Mobile</title>
+  <meta name="description" content="Frequently asked questions for UK schools, parents, and pupils using TimesTableBoss: UK Maths across iPhone and iPad." />
+  <style>
+    :root {
+      --bg: #07070d;
+      --surface: #0b0b12;
+      --surface-hover: #11111c;
+      --border: #1e1e2f;
+      --border-accent: rgba(59, 130, 246, 0.35);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --accent: #14b8a6;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Sticky Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 13, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.95rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at top center, rgba(59, 130, 246, 0.16) 0%, rgba(20, 184, 166, 0.06) 45%, transparent 75%);
+      border-bottom: 1px solid var(--border);
+      padding: 4rem 1.25rem 3.25rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto 1.75rem;
+    }
+
+    /* Search Input */
+    .search-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.95rem 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+    }
+
+    .faq-category {
+      margin-bottom: 2.75rem;
+    }
+
+    .category-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 1.1rem;
+      color: #ffffff;
+    }
+
+    .category-pill {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .category-pill.blue {
+      background: var(--primary);
+    }
+
+    .category-pill.amber {
+      background: #f59e0b;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    details.faq-item:hover {
+      border-color: var(--border-accent);
+      background: var(--surface-hover);
+    }
+
+    details.faq-item[open] {
+      border-color: var(--primary);
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #ffffff;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .toggle-icon {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #38bdf8;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    details.faq-item p,
+    details.faq-item ul {
+      margin-top: 0.9rem;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    details.faq-item ul {
+      padding-left: 1.25rem;
+    }
+
+    details.faq-item li {
+      margin-bottom: 0.35rem;
+    }
+
+    .inline-link {
+      color: #38bdf8;
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Bottom Help CTA Card */
+    .cta-card {
+      background: linear-gradient(135deg, #0f172a 0%, #111827 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      padding: 2.25rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .cta-card h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .cta-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.35rem;
+      background: linear-gradient(135deg, #3b82f6 0%, #0d9488 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 12px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.35rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 12px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #050509;
+      color: var(--text-muted);
+      padding: 2.5rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="nav-left">
+        <button type="button" class="btn-back" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }">
+          &larr; Back
+        </button>
+        <a href="index.html" class="brand">
+          <img src="assets/img/logo.JPG" alt="SwiftTech Mobile Logo" />
+          <span>SwiftTech Mobile</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="timestableboss_uk_schools_licence.html">UK Schools Licence</a>
+        <a href="timestableboss_faq.html">Support</a>
+        <a href="policy.html">Privacy Policy</a>
+        <a href="mailto:info@swifttechmobile.co.uk">Contact us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero & Live Search -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">TimesTableBoss: UK Maths Support</span>
+      <h1>Frequently Asked Questions</h1>
+      <p>
+        Everything UK primary &amp; secondary schools, parents, and pupils need to know about classroom iPad rollouts, Whole-School Licences, Year 4 MTC checks, and home syncing.
+      </p>
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="faqSearch"
+          class="search-input"
+          placeholder="Search questions (e.g. School Licence, MTC, iCloud, Family Sharing)..."
+          aria-label="Search TimesTableBoss FAQs"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Main FAQ Content -->
+  <main>
+
+    <div id="emptyState" class="empty-state">
+      No matching questions found. Try a different keyword or email <a href="mailto:info@swifttechmobile.co.uk" class="inline-link">info@swifttechmobile.co.uk</a>.
+    </div>
+
+    <!-- Section 1: UK Schools & Multi-iPad Licensing -->
+    <section class="faq-category" aria-labelledby="cat-schools">
+      <h2 id="cat-schools" class="category-title">
+        <span class="category-pill"></span>
+        UK Schools &amp; Multi-iPad Licensing
+      </h2>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>
+            <span>How do UK schools activate a Whole-School Site Licence across 30+ iPads?</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <p>
+            Schools can deploy TimesTableBoss across 30+ classroom iPads via Apple School Manager (Volume Purchase) or activate a Whole-School Site Licence. Enter your issued licence code once inside <strong>Teacher &amp; School Hub &rarr; School Profile &rarr; School Site Licence</strong> on your lead iPad to automatically unlock all linked classroom iPads and home pupil accounts for 365 days.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How does TimesTableBoss sync progress between school iPads and home devices?</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <p>
+            TimesTableBoss uses native Apple CloudKit infrastructure to sync pupil scores, 12&times;12 speed heatmaps, and teacher-assigned quests across devices. Simply enter your school's unique <strong>8-character School Cloud Sync Code</strong> on any classroom iPad or home iPhone/iPad—no shared Apple ID is required between school and home.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Can a school pay by Purchase Order (PO) or BACS bank transfer?</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <p>
+            Yes. We accept UK School Purchase Orders and BACS bank transfers with standard 30-day school payment terms—no school credit card is required. Visit our <a href="timestableboss_uk_schools_licence.html" class="inline-link">UK Schools Licence page</a> or email <a href="mailto:info@swifttechmobile.co.uk" class="inline-link">info@swifttechmobile.co.uk</a> to request an invoice or a complimentary 14-day whole-school evaluation code.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>What reports and printables can teachers generate?</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <p>
+            Teachers and Maths Leads can view live 12&times;12 speed heatmaps (highlighting slow or hesitant facts), assign targeted homework quests, send timestamped notes to parents, and generate one-tap A4 PDFs for <strong>Achievement Certificates</strong> (with custom Headteacher signature), <strong>Weak-Spot Flashcards</strong>, and cut-out <strong>Pupil Login Cards</strong>.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 2: Parents, Family Pass & Privacy -->
+    <section class="faq-category" aria-labelledby="cat-parents">
+      <h2 id="cat-parents" class="category-title">
+        <span class="category-pill blue"></span>
+        Parents, Family Pass &amp; Child Safety
+      </h2>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>
+            <span>What is included for free vs. the Family Full Unlock?</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <p>
+            Reception &amp; Year 1 activities, KS2 Number &amp; Place Value, two daily Year 4 Multiplication Tables Check (MTC) runs, Board Race, and the 12&times;12 Pattern Explorer are included free. Families can unlock all 19 KS2–GCSE topics, Study Lab, full Arcade, and printable PDF reports via a single <strong>One-Time Family Unlock</strong> (with Apple Family Sharing) or an <strong>Annual Family Pass</strong> behind the Grown-Ups Only Parental Gate.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Do parents have to pay if their child's school has a Whole-School Site Licence?</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <p>
+            No. When a school holds an active Whole-School Site Licence, connecting at home with the school's <strong>8-character School Cloud Sync Code</strong> unlocks full access for your child automatically at zero cost to parents.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Is TimesTableBoss safe for children and compliant with Apple's Kids Category?</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <p>
+            Yes. TimesTableBoss is 100% ad-free, contains zero third-party analytics or tracking SDKs, and protects all In-App Purchases, subscription options, Parent Portal access, and external support links behind a Grown-Ups Only multiplication Parental Gate and Teacher PIN. Read our full <a href="timestableboss_privacy_and_support.html" class="inline-link">Privacy Policy</a> for details.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 3: Pupils, Year 4 MTC & Curriculum -->
+    <section class="faq-category" aria-labelledby="cat-pupils">
+      <h2 id="cat-pupils" class="category-title">
+        <span class="category-pill amber"></span>
+        Pupils, Year 4 MTC &amp; Curriculum
+      </h2>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>
+            <span>Which UK school years and curriculum topics does TimesTableBoss cover?</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <p>
+            TimesTableBoss covers ages 4–16 across the UK National Curriculum: <strong>EYFS &amp; Reception</strong> (counting, number bonds), <strong>KS1 &amp; KS2</strong> (2× to 12× tables, division facts, place value, fractions, percentages, geometry, and word problems), the <strong>Year 4 Multiplication Tables Check (MTC)</strong>, and <strong>KS3 / GCSE</strong> (directed numbers, BIDMAS, indices, linear equations, ratio, and area/volume).
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How realistic is the Year 4 Multiplication Tables Check (MTC) simulator?</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <p>
+            The Year 4 MTC mode mirrors the official UK check structure: 25 multiplication questions (up to 12&times;12) with a 6-second timer per question, clean number-pad entry, and instant feedback on which tables need extra practice.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do hints and worked examples help pupils without giving away the answer?</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <p>
+            When a pupil taps for help during practice, mental maths tricks, or KS3/GCSE challenges, TimesTableBoss displays a step-by-step method explanation alongside a <strong>worked sample using different numbers</strong>—so pupils learn how to solve the problem themselves rather than copying the answer.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Card -->
+    <div class="cta-card">
+      <div>
+        <h2>Still have a question or need school onboarding help?</h2>
+        <p>
+          Our UK support team responds quickly to enquiries from teachers, school bursars, and parents.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a href="mailto:info@swifttechmobile.co.uk?subject=TimesTableBoss%20Support%20Question" class="btn-primary">
+          Email Support
+        </a>
+        <a href="timestableboss_uk_schools_licence.html" class="btn-secondary">
+          UK Schools Licence
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>SwiftTech Mobile</strong> &copy; SwiftTech Mobile Apps 2026. All Rights Reserved.
+      </div>
+      <div class="footer-links">
+        <a href="policy.html">Privacy Policy</a>
+        <span>&middot;</span>
+        <a href="terms.html">Term and Conditions</a>
+        <span>&middot;</span>
+        <a href="timestableboss_uk_schools_licence.html">UK Schools Licence</a>
+        <span>&middot;</span>
+        <a href="mailto:info@swifttechmobile.co.uk">Contact us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Update + / - icon when accordion opens or closes
+    document.querySelectorAll('details.faq-item').forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        var icon = item.querySelector('.toggle-icon');
+        if (icon) {
+          icon.textContent = item.open ? '−' : '+';
+        }
+      });
+    });
+
+    // Live keyword filter across FAQ questions and answers
+    var searchInput = document.getElementById('faqSearch');
+    var emptyState = document.getElementById('emptyState');
+    var categories = document.querySelectorAll('.faq-category');
+
+    searchInput.addEventListener('input', function () {
+      var query = searchInput.value.trim().toLowerCase();
+      var totalVisible = 0;
+
+      categories.forEach(function (section) {
+        var items = section.querySelectorAll('details.faq-item');
+        var sectionVisible = 0;
+
+        items.forEach(function (item) {
+          var text = item.textContent.toLowerCase();
+          var matches = query === '' || text.indexOf(query) !== -1;
+          item.style.display = matches ? '' : 'none';
+          if (matches && query !== '') {
+            item.open = true;
+          } else if (query === '') {
+            item.open = false;
+          }
+          if (matches) {
+            sectionVisible++;
+            totalVisible++;
+          }
+        });
+
+        section.style.display = sectionVisible > 0 ? '' : 'none';
+      });
+
+      emptyState.style.display = totalVisible === 0 ? 'block' : 'none';
+    });
+  </script>
+
+</body>
+</html>
