@@ -1,179 +1,623 @@
 <!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TimesTableBoss: UK Schools Whole-School Licence & Onboarding | SwiftTech Mobile</title>
+  <meta name="description" content="Whole-School Site Licences for UK Primary & Secondary Schools. Unlock unlimited classroom iPads and free home pupil access for TimesTableBoss: UK Maths." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
 
-<html lang="en" "bg-black">
-<body style="background-color:Black;" >
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
-        <title>SwiftTech</title>
-        <link rel="icon" type="image/x-icon" href="favicon.ico">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        <!-- Bootstrap icons-->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
-        <!-- Google fonts-->
-        <link rel="preconnect" href="https://fonts.gstatic.com" />
-        <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500;1,600;1,700&amp;display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet" />
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css" rel="stylesheet" />
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    </head>
-    <body id="page-top" "bg-black">
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-      <!-- Navigation-->
-      <nav class="bg-secondary navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav" style="background-color: rgba(0, 0, 0, 0.9) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-          <div class="container px-5">
-              <a class="navbar-brand fw-bold text-white" style="font-size: 2em;" href="#page-top">SwiftTech Mobile</a>
+    /* Sticky Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
 
-              <a class="px-5 px-sm-0" href="#page-top">
-                  <img class="app-badge rounded-circle" src="assets/img/logo.JPG" alt="SwiftTech Logo" style="height: 45px; width: 45px; object-fit: cover; border: 2px solid rgba(255,255,255,0.2);" />
-              </a>
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
 
-              <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                  Menu <i class="bi-list"></i>
-              </button>
-              <div class="collapse navbar-collapse" id="navbarResponsive">
-                  <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
-                      <li class="nav-item fw-bold"><a class="nav-link me-lg-3 text-white" style="font-size: 1.3em;" href="index.html">Home</a></li>
-                      <li class="nav-item fw-bold"><a class="nav-link me-lg-3 text-white" style="font-size: 1.3em;" href="apps.html">Apps</a></li>
-                        <li class="nav-item fw-bold"><a class="nav-link me-lg-3 text-white" style="font-size: 1.3em;" href="#download">Download</a></li>
-                      <li class="nav-item fw-bold"><a class="nav-link me-lg-3 text-white" style="font-size: 1.3em;" href="mailto:info@swifttechmobile.co.uk">Contact us</a></li>
-                  </ul>
-              </div>
-          </div>
-      </nav>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
 
-        <!-- Basic features section-->
-        <!-- =========================================================================
-     💎 MODERNIZED STUDIO PHILOSOPHY SECTION (ABOUT US HUB)
-     ========================================================================= -->
-<section class="bg-black py-5" style="background-color: #030305 !important; border-top: 1px solid #1e1e2f; border-bottom: 1px solid #1e1e2f;" id="about-studio">
-    <div class="container px-5 my-5">
-        <div class="row gx-5 align-items-center justify-content-center">
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
 
-            <!-- LEFT COLUMN: Premium Profile Lockup -->
-            <div class="col-12 col-md-5 col-lg-4 mb-5 mb-lg-0 text-center">
-                <div class="position-relative d-inline-block">
-                    <!-- Soft subtle background aura behind avatar -->
-                    <div style="position: absolute; width: 140px; height: 140px; background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, rgba(0,0,0,0) 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1;"></div>
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
 
-                    <!-- Balanced Avatar Component Wrapper -->
-                    <img class="rounded-circle shadow-lg"
-                         src="assets/img/avatar.JPG"
-                         alt="SwiftTech Lead Developer"
-                         style="height: 120px; width: 120px; min-width: 120px; min-height: 120px; object-fit: cover; position: relative; z-index: 2; border: 3px solid #1e1e2f;"
-                         onerror="this.onerror=null; this.src='assets/img/logo.JPG';" />
-                </div>
-                <h4 class="font-alt text-white mt-3 mb-1" style="font-size: 1.25rem; font-weight: 700;">Studio Operations</h4>
-                <p class="text-primary font-alt small m-0" style="color: #3b82f6 !important; letter-spacing: 0.5px; font-weight: 600;">SwiftTech Mobile</p>
-            </div>
+    .nav-links a:hover {
+      color: var(--primary);
+    }
 
-            <!-- RIGHT COLUMN: Elegant Editorial Content Matrix -->
-            <div class="col-12 col-md-7 col-lg-8">
-                <div class="text-start ps-lg-4">
-                    <div class="d-inline-flex align-items-center justify-content-center rounded-pill mb-3 px-3 py-1 text-uppercase fw-bold text-primary border" style="font-size: 0.75rem; letter-spacing: 1px; background-color: #0b0b12; border-color: #1e1e2f; color: #3b82f6 !important; font-family: 'Kanit', sans-serif;">
-                        Our Philosophy
-                    </div>
-                    <h2 class="font-alt text-white display-5 mb-4 fw-bold" style="font-family: 'Kanit', sans-serif; letter-spacing: -0.5px;">About Us</h2>
-                    <p class="lead fw-normal text-muted mb-0" style="font-size: 1.05rem; line-height: 1.7; color: #8b949e !important; text-align: left; font-weight: 300;">
-                        We are deeply passionate about mobile application engineering and the infinite creative ecosystems it unlocks. The ability to design intuitive, high-agility utilities that optimize daily administrative workflows is what drives our studio. We continuously track next-generation frameworks to push architectural boundaries, building offline-first environments that emphasize total user database privacy. Watching structured logic come to life on device to deliver clean user experiences motivates us to grow constantly in this evolving space.
-                    </p>
-                </div>
-            </div>
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.95rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-        </div>
-    </div>
-</section>
+    .btn-back:hover {
+      background: var(--border);
+    }
 
-        <!-- Call to action section-->
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.25rem 4rem;
+      text-align: center;
+    }
 
+    .hero-inner {
+      max-width: 840px;
+      margin: 0 auto;
+    }
 
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ccfbf1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
 
-        <!-- ✅ PREMIUM ACCELERATED GLASSMORPHISM CALL-TO-ACTION STRIPE -->
-  <section class="py-3" id="download" style="position: relative !important; background: linear-gradient(135deg, #0e1726 0%, #1e113a 100%) !important; border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05); overflow: hidden; box-sizing: border-box;">
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 1.1rem;
+      letter-spacing: -0.02em;
+    }
 
-      <!-- Deep spatial lighting gradient glow nodes -->
-      <div style="position: absolute; width: 300px; height: 100%; background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(0,0,0,0) 70%); top: 0; left: 0; z-index: 1;"></div>
-      <div style="position: absolute; width: 300px; height: 100%; background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, rgba(0,0,0,0) 70%); top: 0; right: 0; z-index: 1;"></div>
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: #e2e8f0;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
 
-      <div class="container px-5" style="position: relative; z-index: 2;">
-          <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-4 py-2" style="display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; flex-wrap: wrap; width: 100%;">
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
 
-              <!-- Left Side Typography Layout -->
-              <div style="text-align: left; margin: 0;">
-                  <h2 class="font-alt m-0 fw-bold h4" style="font-family: 'Kanit', sans-serif !important; letter-spacing: -0.3px; color: #ffffff !important; margin: 0 !important; font-size: 1.35rem;">
-                      Discover our next-generation suite on the App Store.
-                  </h2>
-              </div>
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #14b8a6;
+      color: #042f2e;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 1.65rem;
+      border-radius: 12px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
 
-              <!-- Right Side Action Controls (Forced Flat Row Profile) -->
-              <div class="d-flex align-items-center gap-3" style="display: flex !important; flex-direction: row !important; align-items: center !important; gap: 1rem !important; margin: 0;">
-                  <a href="apps.html" class="btn btn-dark font-alt px-4 py-2.5 rounded-pill fw-bold shadow-sm" style="font-size: 0.9rem; color: #ffffff; background-color: #0b0b12; border: 1px solid #1e1e2f; text-decoration: none; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); will-change: transform, border-color;" onmouseover="this.style.transform='translateY(-1px)'; this.style.borderColor='#3b82f6';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='#1e1e2f';">
-                      Explore Our Suite
-                  </a>
-                  <a href="https://apps.apple.com/gb/developer/elton-nushi/id474821344" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; transition: transform 0.15s ease; will-change: transform;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
-                      <img class="app-badge" src="assets/img/app-store-badge.svg" alt="Download on the App Store" style="height: 2.5rem; width: auto; display: block;" />
-                  </a>
-              </div>
+    .btn-primary:hover {
+      background: #2dd4bf;
+      transform: translateY(-1px);
+    }
 
-          </div>
+    .app-store-link img {
+      height: 46px;
+      display: block;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #eef2ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .icon-box.teal {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 3-Step Rollout */
+    .steps-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 4rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .step-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .step-item h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .step-item p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* PO & BACS Enquiry Card */
+    .enquiry-card {
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 820px) {
+      .enquiry-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .enquiry-card h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .enquiry-card p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .checklist {
+      list-style: none;
+      margin-bottom: 1.25rem;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .enquiry-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .enquiry-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .enquiry-box ul {
+      margin: 0.75rem 0 1.35rem 1.2rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .enquiry-box ul li {
+      margin-bottom: 0.35rem;
+    }
+
+    .btn-indigo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.9rem 1.25rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 12px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-indigo:hover {
+      background: var(--primary-dark);
+    }
+
+    .sub-contact {
+      margin-top: 0.85rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.4rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 2.75rem 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-container">
+      <div style="display: flex; align-items: center; gap: 0.85rem;">
+        <button type="button" class="btn-back" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }">
+          &larr; Back
+        </button>
+        <a href="index.html" class="brand">
+          <img src="assets/img/logo.JPG" alt="SwiftTech Mobile Logo" />
+          <span>SwiftTech Mobile</span>
+        </a>
       </div>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#apps">Apps</a>
+        <a href="timestableboss_privacy_and_support.html">Privacy &amp; Support</a>
+        <a href="mailto:info@swifttechmobile.co.uk">Contact us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">UK Schools &amp; Multi-Academy Trusts</span>
+      <h1>Whole-School Licences for TimesTableBoss: UK Maths</h1>
+      <p>
+        Unlock every classroom iPad and give every pupil free home access on iPhone and iPad—covered by a single annual school licence aligned with the UK National Curriculum.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:info@swifttechmobile.co.uk?subject=TimesTableBoss%20UK%20School%20Licence%20Enquiry&body=School%20Name%3A%0APostcode%20%2F%20Local%20Authority%3A%0AApproximate%20Pupil%20Roll%20%2F%20iPads%3A%0AMaths%20Lead%20or%20Bursar%20Contact%3A%0A">
+          Request School Quote or 14-Day Trial
+        </a>
+        <a class="app-store-link" href="index.html#download" aria-label="Download on the App Store">
+          <img src="assets/img/app-store-badge.svg" alt="Download on the App Store" />
+        </a>
+      </div>
+    </div>
   </section>
 
+  <!-- Main Content -->
+  <main>
 
+    <!-- What's Included Feature Grid -->
+    <div class="section-header">
+      <h2>What’s Included in a Whole-School Site Licence</h2>
+      <p>Built for UK primary and secondary classrooms—from Reception and KS1/KS2 through to Year 4 MTC and GCSE mastery.</p>
+    </div>
 
-        <!-- Footer-->
-        <footer class="bg-black text-center py-5">
-            <div class="container px-5">
-                 <h2 class="text-white">SwiftTech Mobile</h2>
-                <div class="text-white-50 small">
-                    <div class="mb-2">&copy; SwiftTech Mobile Apps 2026. All Rights Reserved.</div>
+    <div class="feature-grid">
+      <article class="card">
+        <div class="icon-box">30+</div>
+        <h3>Unlimited Classroom iPads &amp; Pupils</h3>
+        <p>One annual licence covers your entire school roll across 30, 100, or 300+ shared classroom iPads—with zero per-pupil surcharges.</p>
+      </article>
 
-                    <a href="policy.html">Privacy Policy</a>
-                    <span class="mx-1">&middot;</span>
-                    <a href="terms.html">Term and Conditions</a>
-                    <span class="mx-1">&middot;</span>
-                    <a href="FAQ.html">FAQ</a>
-                    <span class="mx-1">&middot;</span>
+      <article class="card">
+        <div class="icon-box teal">&#8962;</div>
+        <h3>Free Home Access for Every Pupil</h3>
+        <p>When pupils connect at home using your school’s 8-character School Cloud Sync Code, their accounts unlock automatically at zero cost to parents.</p>
+      </article>
 
-                    <a href="mailto:info@swifttechmobile.co.uk">Contact us</a>.<br>
+      <article class="card">
+        <div class="icon-box">&#9201;</div>
+        <h3>Official-Style Year 4 MTC Simulator</h3>
+        <p>Unlimited 25-question, 6-second timed checks to build calm exam readiness ahead of the June Multiplication Tables Check.</p>
+      </article>
 
-                </div>
-            </div>
-        </footer>
+      <article class="card">
+        <div class="icon-box teal">&#9638;</div>
+        <h3>Live 12&times;12 Speed Heatmaps</h3>
+        <p>Spot hesitant times-table facts instantly, assign targeted homework quests, and track speed improvements across every class.</p>
+      </article>
 
-        <!-- ✅ TAWK.TO LIVE EMERGENCY CONCIERGE CHAT INJECTION WINDOW -->
-        <!--Start of Tawk.to Script-->
-        <script type="text/javascript">
-        var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-        (function(){
-        var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-        s1.async=true;
-        s1.src='https://embed.tawk.to/6a79239b0ef5611d48e8f33e/1jvkj666n';
-        s1.charset='UTF-8';
-        s1.setAttribute('crossorigin','*');
-        s0.parentNode.insertBefore(s1,s0);
-        })();
-        </script>
-        <!--End of Tawk.to Script-->
-   <!-- END OF LIVE CHAT INJECTION SCRIPT -->
+      <article class="card">
+        <div class="icon-box">&#128424;</div>
+        <h3>One-Tap Printable PDF Reports</h3>
+        <p>Print personalised Achievement Certificates with your Headteacher signature, Weak-Spot Flashcards, and cut-out Pupil Login Cards.</p>
+      </article>
 
-        <!-- Bootstrap core JS-->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
-        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
-        <!-- * *                               SB Forms JS                               * *-->
-        <!-- * * Activate your form at https://startbootstrap.com/solution/contact-forms * *-->
-        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
-        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+      <article class="card">
+        <div class="icon-box teal">&#128274;</div>
+        <h3>100% Ad-Free &amp; Kids Category Safe</h3>
+        <p>Zero third-party ads, zero external analytics, and all school and pupil progress stored securely on Apple’s iCloud infrastructure.</p>
+      </article>
+    </div>
 
-        <!--POPUP FUNCTION-->
+    <!-- 3-Step Rollout Guide -->
+    <section class="steps-section" aria-labelledby="rollout-heading">
+      <div class="section-header" style="margin-bottom: 0;">
+        <h2 id="rollout-heading">Simple 3-Step Multi-iPad Rollout (Under 5 Minutes)</h2>
+        <p>Compatible with Apple School Manager (MDM) and individual App Store installations.</p>
+      </div>
 
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <h3>Deploy the App</h3>
+          <p>Download <strong>TimesTableBoss: UK Maths</strong> from the App Store or push it across all managed school iPads via <strong>Apple School Manager / MDM</strong> (Jamf, Mosyle, Lightspeed, or Intune).</p>
+        </div>
 
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <h3>Activate Once on Your Lead iPad</h3>
+          <p>Register your School Admin account to generate your <strong>8-character School Cloud Sync Code</strong>, then enter your issued <strong>Whole-School Site Licence Code</strong> once under <em>Teacher &amp; School Hub &rarr; School Profile</em>.</p>
+        </div>
 
-    </body>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <h3>Link Classroom &amp; Home Devices</h3>
+          <p>Enter your <strong>8-character School Cloud Sync Code</strong> on your remaining classroom iPads—and share pupil login slips with parents—to unlock all linked devices automatically for 365 days.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- UK Purchase Order & BACS Enquiry Section -->
+    <section class="enquiry-card" aria-labelledby="po-heading">
+      <div>
+        <h2 id="po-heading">Request a School Quote or Purchase Order Invoice</h2>
+        <p>
+          We accept <strong>UK School Purchase Orders (POs)</strong> and <strong>BACS bank transfers</strong> with standard 30-day school payment terms—no school credit card required.
+        </p>
+        <ul class="checklist">
+          <li>Instant activation code issued upon PO receipt</li>
+          <li>Free 14-day whole-school evaluation available for Maths Leads</li>
+          <li>Apple School Manager (Volume Purchase) also supported</li>
+        </ul>
+      </div>
+
+      <div class="enquiry-box">
+        <h3>What to Include in Your Email</h3>
+        <ul>
+          <li><strong>School Name &amp; Postcode / Local Authority</strong></li>
+          <li><strong>Approximate Pupil Roll / Number of iPads</strong></li>
+          <li><strong>Maths Lead or Bursar Contact Name &amp; Email</strong></li>
+        </ul>
+        <a class="btn-indigo" href="mailto:info@swifttechmobile.co.uk?subject=TimesTableBoss%20UK%20School%20Licence%20Enquiry&body=School%20Name%3A%0APostcode%20%2F%20Local%20Authority%3A%0AApproximate%20Pupil%20Roll%20%2F%20iPads%3A%0AMaths%20Lead%20or%20Bursar%20Contact%3A%0A">
+          Email info@swifttechmobile.co.uk
+        </a>
+        <p class="sub-contact">
+          Live School Admin Support is also available inside the app.
+        </p>
+      </div>
+    </section>
+
+    <!-- UK National Curriculum Disclaimer -->
+    <div class="disclaimer" role="note">
+      <strong>Independent Educational Resource:</strong> TimesTableBoss is designed to align with the UK National Curriculum (EYFS, KS1–KS3, Year 4 Multiplication Tables Check &amp; GCSE) for school and home practice. It is an independent learning tool and is not affiliated with, endorsed by, or an official examination service of the UK Department for Education (DfE), Standards and Testing Agency (STA), or any examination board.
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>SwiftTech Mobile</strong> &copy; SwiftTech Mobile Apps 2026. All Rights Reserved.
+      </div>
+      <div class="footer-links">
+        <a href="timestableboss_privacy_and_support.html">Privacy Policy</a>
+        <span>&middot;</span>
+        <a href="https://apple.com" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>
+        <span>&middot;</span>
+        <a href="timestableboss_privacy_and_support.html#faq">FAQ</a>
+        <span>&middot;</span>
+        <a href="mailto:info@swifttechmobile.co.uk">Contact us</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
 </html>
